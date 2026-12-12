@@ -70,3 +70,90 @@ en_UK <- datos_ft %>%
 t.test(en_UK ~ origen)
 ```
 
+
+```{r}
+library(dplyr)
+library(ggplot2)
+install.packages("readxl")
+```
+
+```{r}
+library(readxl)
+datos<-read.csv("Weed.csv")
+```
+
+
+
+## Introducción Hipótesis 3
+La Hipótesis 3 comprueba si la estrategia de supervivencia de las malas hierbas influye en la capacidad que poseen para colonizar distintos tipos de cultivos y redes agrícolas. Para ello contrasta dos variables de la tabla: la forma biológica y el índice de conectividad entre módulos
+Para comprobar esto vamos a presentar dos hipótesis:
+  Hipótesis nula (H0): El índice medio de conectividad entre módulos (c) es igual en especies terófitas y en las hemicriptófitas (terófitos).
+Hipótesis alternativa (H1): El índice medio de conectividad entre módulos (c) es diferente entre ambos grupos (hemicriptófitosterófitos), presentando los hemicriptófitos una mayor conectividad porque son perennes y generalistas.
+
+El parámetro c (coeficiente de participación) mide entre 0 y 1 hasta qué punto una especie está repartida entre distintos grupos de cultivos (módulos): valores cercanos a 0 indican especies especialistas de un solo tipo de cultivo, mientras que valores altos indican especies generalistas conectadas a múltiples sistemas agrícolas.
+
+
+###Bloque A: Creación de tablas
+Vamos a filtar los datos para que queden solo los que son de interés para la hipótesis y generar una tabla con las medias y las dispersiones de cada grupo.
+
+```{r h3_tabla, echo=FALSE, warning=FALSE, message=FALSE}
+datos_h3 <- datos %>%
+  filter(
+	taxo == "binome",
+	lifeform %in% c("therophyte", "hemicryptophyte"),
+	!is.na(c)
+  )
+
+resumen_h3 <- datos_h3 %>%
+  group_by(lifeform) %>%
+  summarise(
+	n = n(),
+	media_c = round(mean(c), 3),
+	sd_c = round(sd(c), 3),
+	mediana_c = round(median(c), 3)
+  )
+
+knitr::kable(
+  resumen_h3,
+  align = "c",
+  col.names = c("Forma biológica", "N.º especies (n)", "Media (c)", "Desv. típica", "Mediana (c)"),
+  caption = "Estadísticos descriptivos del índice de conectividad (c) según la forma biológica."
+)
+```
+
+
+#### Bloque B: Contraste de hipótesis (*t*-test de Welch)
+Vamos a comprobar mediante el t-test si la diferencia entre la conectividad media de los hemicriptófitos (0,473) y la de los terófitos (0,287) se puede deber al azar o no.
+
+```{r h3_ttest, echo=FALSE}
+grupo <- datos_h3 %>%
+  pull(lifeform)
+
+conectividad <- datos_h3 %>%
+  pull(c)
+
+t.test(conectividad ~ grupo)
+```
+
+
+
+
+
+#### Bloque C: Diagrama de cajas con dispersión de puntos
+Vamos a presentar cómo se reparten todas las especies de cada grupo, permitiendo ver el valor central y la dispersión de los datos.
+
+```{r h3_grafico, echo=FALSE, out.width="65%", fig.align='center', fig.cap="Comparación del índice de conectividad entre módulos (c) entre especies hemicriptófitas y terófitas."}
+datos_h3 %>%
+  ggplot(aes(x = lifeform, y = c, color = lifeform)) +
+  geom_boxplot(show.legend = FALSE, outlier.shape = NA) +
+  geom_jitter(width = 0.25, alpha = 0.35) +
+  labs(
+	x = "Forma biológica (lifeform)",
+	y = "Índice de conectividad entre módulos (c)"
+  ) +
+  theme(legend.position = "none")
+
+
+
+```
+
