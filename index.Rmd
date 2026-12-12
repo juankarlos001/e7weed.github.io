@@ -11,10 +11,10 @@ output:
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_chunk$set(include = FALSE)
 ```
 
-```{r creacion de datos}
+```{r creacion de datos, include=FALSE}
 library(dplyr)
 library(ggplot2)
 
@@ -26,7 +26,7 @@ datos <- read.csv("tax.discoweed_18Dec2017_zenodo.csv")
 
 La distribución de las malezas están fuertemente condicionadas con el clima y la historia evolutiva de cada especie. Las especies de origen euroasiático poseen una amplia tolerancia térmica e hídrica que les permite prosperar en climas templados, frescos y húmedos como el clima oceánico en el Reino Unido. Por el contrario, las especies estrictamente mediterráneas están adaptadas a veranos cálidos e inviernos suaves, por lo que las bajas temperaturas y la elevada humedad de las islas británicas actúan como un filtro climático que limita su establecimiento en los campos de cultivo.
 
-Las hipótesis que se formulan para este caso son:
+Las hipótesis que se formulan para este caso son:\
 
 - *Hipótesis alternatva (H1)*. El porcentaje de especies de malezas registradas en los cultivos de el Reino Unido es significativamente mayor entre las especies de origen euroasiático que entre las de origen mediterráneo.
 
@@ -69,4 +69,5 @@ en_UK <- datos_ft %>%
 
 t.test(en_UK ~ origen)
 ```
+
 
