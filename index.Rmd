@@ -14,4 +14,58 @@ output:
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-modificacion
+```{r creacion de datos}
+library(dplyr)
+library(ggplot2)
+
+datos <- read.csv("tax.discoweed_18Dec2017_zenodo.csv")
+
+```
+
+# Introducción Hipótesis 1
+
+La distribución de las malezas están fuertemente condicionadas con el clima y la historia evolutiva de cada especie. Las especies de origen euroasiático poseen una amplia tolerancia térmica e hídrica que les permite prosperar en climas templados, frescos y húmedos como el clima oceánico en el Reino Unido. Por el contrario, las especies estrictamente mediterráneas están adaptadas a veranos cálidos e inviernos suaves, por lo que las bajas temperaturas y la elevada humedad de las islas británicas actúan como un filtro climático que limita su establecimiento en los campos de cultivo.
+
+Las hipótesis que se formulan para este caso son:
+- *Hipótesis alternatva (H1)*. El porcentaje de especies de malezas registradas en los cultivos de el Reino Unido es significativamente mayor entre las especies de origen euroasiático que entre las de origen mediterráneo.
+
+- *Hipótesis nula (H0)*. El porcentaje de especies de malezas preswentes en los cultivos de el Reino Unido es igual entre las especies de origen euroasiático y las de origen mediterráneo.
+
+```{r seleccion de columnas en Reino Unido}
+datos_ft <- datos %>% 
+  filter(taxo == "binome", biogeo %in% c("Mediterranean", "Eurasian"))
+```
+
+## Análisis descriptivo
+
+```{r}
+datos_resum <- datos_ft %>% 
+  group_by(biogeo) %>% 
+  summarise(total_especies = n(),
+            en_UK = sum(fse == 1),
+            porcentaje_UK = round(en_UK/total_especies *100, 1))
+```
+
+
+```{r tabla}
+knitr::kable(head(datos_ft,10), align = 'c', caption = "Tabla 1. Comparación de especies de malezas en Reino Unido")
+```
+
+```{r gráfica columnas}
+ggplot(datos_resum) + 
+  geom_col(aes(x = biogeo, y = porcentaje_UK, fill = biogeo)) +
+  labs(x = "Origen biogeográfico", y = "Porcentaje de especies en Reino Unido")
+```
+
+## Análisis estadístico
+
+```{r}
+origen <- datos_ft %>% 
+  pull(biogeo)
+
+en_UK <- datos_ft %>% 
+  pull(fse)
+
+t.test(en_UK ~ origen)
+```
+
