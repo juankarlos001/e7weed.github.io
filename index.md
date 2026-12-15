@@ -270,6 +270,14 @@ demuestran que las diferencias climáticas entre Francia y el Reino Unido
 condicionan tanto el origen biogeográfico de las malezas como las
 estrategias biológicas que determinan su éxito en los campos de cultivo.
 
+<figure>
+<img
+src="/home/m32gurum/Desktop/ultimate%20weed/e7weed.github.io/mario%20y%20antonio.jpg"
+alt="Esquema que incluye terófito y hemicriptófito" />
+<figcaption aria-hidden="true">Esquema que incluye terófito y
+hemicriptófito</figcaption>
+</figure>
+
 # Conectividad segúna la forma biológica
 
 La Hipótesis 3 comprueba si la estrategia de supervivencia de las malas
@@ -458,3 +466,19 @@ Por tanto, no existen diferencias estadísticamente significativas entre
 las medias de la variable c de los módulos 1 y 3.
 
 ------------------------------------------------------------------------
+
+# Conclusiones generales
+
+- **Hipótesis 1 (Origen):** El clima húmedo del Reino Unido favorece
+  especies euroasiáticas y el más cálido de Francia, mediterráneas
+  ($p < 0,05$).
+- **Hipótesis 2 (Ciclo de vida):** Los terófitos anuales son menos
+  frecuentes en el Reino Unido que en Francia ($p < 0,001$).
+- **Hipótesis 3 (Conectividad):** Los hemicriptófitos perennes se
+  reparten entre más tipos de cultivo que los terófitos ($p < 0,001$).
+- **Hipótesis 4 (Módulos):** No existen diferencias significativas de
+  conectividad entre los módulos 1 y 3 ($p = 0,058$).
+
+En síntesis, el clima filtra el origen y el ciclo de vida de las
+malezas, mientras que su forma biológica determina su expansión entre
+cultivos.
