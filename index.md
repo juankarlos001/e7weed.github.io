@@ -2,11 +2,13 @@ Weed plant taxonomy in France and UK
 ================
 Juan Carlos Roldan Cabello, Antonio José Luna Rael, Salvador Isnard
 Galán y Mario Gutierréz Ruiz
-2026-12-15
+2026-12-16
 
 ``` r
 library(dplyr)
 library(ggplot2)
+library(knitr)
+library(readxl)
 
 datos <- read.csv("tax.discoweed_18Dec2017_zenodo.csv")
 ```
@@ -143,14 +145,12 @@ un pvalor \< 0.05 por lo que aceptamos la hipótesis alternativa.
 
 Además del origen biogeográfico, la forma biológica y el ciclo de vida
 de las plantas reflejan su adaptación al clima de cada país. Los
-**terófitos** (plantas anuales que completan su ciclo en una sola
-estación y sobreviven al periodo desfavorable únicamente en forma de
-semilla) predominan en regiones con veranos cálidos y secos, como ocurre
-en gran parte de **Francia**, ya que la latencia de la semilla les
-permite evadir el estrés hídrico estival. En cambio, el clima oceánico
-del **Reino Unido**, con precipitaciones repartidas durante todo el año
-y veranos frescos y húmedos, reduce la sequía del verano y favorece la
-persistencia de especies perennes o bienales frente a las anuales.
+**terófitos** predominan en regiones con veranos cálidos y secos, como
+ocurre en gran parte de **Francia**, ya que la latencia de la semilla
+les permite evadir el estrés hídrico estival. En cambio, el clima
+oceánico del **Reino Unido**, con precipitaciones repartidas durante
+todo el año y veranos frescos y húmedos, reduce la sequía del verano y
+favorece la proliferación de especies perennes o frente a las anuales.
 
 - **Hipótesis nula (H0):** La proporción de especies anuales o terófitos
   es igual entre las malas hierbas presentes en los cultivos del Reino
@@ -245,30 +245,45 @@ summary(modelo_h2)
 
 ## Interpretación
 
-En los cultivos del Reino Unido (`fse = 1`), las plantas anuales
-(terófitos) representan el 40.4 % del total, frente al 62.6 % en Francia
-(`fse = 0`). Esta diferencia es estadísticamente significativa
-($p < 0,001$), con una reducción del 59.5 % en las probabilidades
-(*odds*) de ser anual en el Reino Unido respecto a Francia. En
-consecuencia, se rechaza la hipótesis nula ($H_0$) y, por ende, se
+En los cultivos del
+<span style="color:blue; font-family:verdana; font-size:20px;">Reino
+Unido</span>, las plantas anuales (terófitos) representan el
+<span style="color:blue; font-family:verdana; font-size:20px;">40.4%</span>
+del total, frente al
+<span style="color:red; font-family:verdana; font-size:20px;">62.6%</span>
+en
+<span style="color:red; font-family:verdana; font-size:20px;">Francia</span>.
+Esta diferencia es estadísticamente significativa (p \< 0,001), con una
+posibilidad del **59.5%** menor de ser anual en el
+<span style="color:blue; font-family:verdana">Reino Unido</span>
+respecto a <span style="color:red; font-family:verdana">Francia</span>.
+En consecuencia, se rechaza la hipótesis nula ($H_0$) y, por ende, se
 confirma la hipótesis alternativa ($H_1$).
 
-Al integrar los resultados de ambos análisis se observa un patrón
-ecológico coherente impulsado por el **gradiente climático entre Francia
-y el Reino Unido**. En la primera hipótesis comprobamos que las
-condiciones más cálidas de Francia favorecen una mayor proporción de
-malezas de origen **mediterráneo**, mientras que el clima oceánico,
-fresco y húmedo del Reino Unido restringe estas especies y selecciona
-mayoritariamente flora **euroasiática**. Este mismo contraste explica
-los resultados de la segunda hipótesis: la menor presencia de
-**terófitos** en los cultivos británicos frente a Francia responde a que
-el ciclo de vida anual es una adaptación característica de los ambientes
-más secos y mediterráneos para sobrevivir al verano en forma de semilla,
-mientras que la disponibilidad hídrica más estable del Reino Unido
-permite prosperar a especies perennes. En conjunto, ambos análisis
-demuestran que las diferencias climáticas entre Francia y el Reino Unido
-condicionan tanto el origen biogeográfico de las malezas como las
-estrategias biológicas que determinan su éxito en los campos de cultivo.
+Si comparamos las dos primera hipótesis, se aprecia un patrón impulsado
+por el **gradiente climático entre
+<span style="color:red; font-family:verdana">Francia</span> y el
+<span style="color:blue; font-family:verdana">Reino Unido</span>**. En
+la primera hipótesis comprobamos que las condiciones más cálidas de
+<span style="color:red; font-family:verdana">Francia</span> favorecen
+una mayor proporción de malezas de origen **mediterráneo**, mientras que
+el clima oceánico, fresco y húmedo del
+<span style="color:blue; font-family:verdana">Reino Unido</span>
+restringe estas especies y selecciona mayoritariamente flora
+**euroasiática**. Este mismo contraste explica los resultados de la
+segunda hipótesis: la menor presencia de **terófitos** en los cultivos
+británicos frente a los franceses responde a que el ciclo de vida anual
+es una adaptación característica de los ambientes más secos y
+mediterráneos para sobrevivir al verano en forma de semilla, mientras
+que la disponibilidad hídrica más estable del
+<span style="color:blue; font-family:verdana">Reino Unido</span> permite
+prosperar a especies perennes.
+
+Ambos análisis demuestran que las diferencias climáticas entre
+<span style="color:red; font-family:verdana">Francia</span> y el
+<span style="color:blue; font-family:verdana">Reino Unido</span>
+condicionan tanto el origen **biogeográfico** de las malezas como las
+**estrategias biológicas** que determinan su éxito.
 
 <figure>
 <img
@@ -469,16 +484,103 @@ las medias de la variable c de los módulos 1 y 3.
 
 # Conclusiones generales
 
-- **Hipótesis 1 (Origen):** El clima húmedo del Reino Unido favorece
-  especies euroasiáticas y el más cálido de Francia, mediterráneas
-  ($p < 0,05$).
-- **Hipótesis 2 (Ciclo de vida):** Los terófitos anuales son menos
-  frecuentes en el Reino Unido que en Francia ($p < 0,001$).
-- **Hipótesis 3 (Conectividad):** Los hemicriptófitos perennes se
-  reparten entre más tipos de cultivo que los terófitos ($p < 0,001$).
-- **Hipótesis 4 (Módulos):** No existen diferencias significativas de
-  conectividad entre los módulos 1 y 3 ($p = 0,058$).
+- **Hipótesis 1 (Origen):** El clima húmedo que presenta el Reino Unido
+  favorece la supervivencia de especies euroasiáticas, mientras que un
+  clima más cálido de Francia facilita la vida de plantas mediterráneas
+  (p \< 0,05).
+- **Hipótesis 2 (Ciclo de vida):** La presencia de terófitos anuales son
+  menos frecuentes en Reino Unido que en Francia (p \< 0,001).
+- **Hipótesis 3 (Conectividad):** Los hemicriptófitos perennes tienen un
+  mayor reparto a nivel de conquistar distintas areas agrícolas que los
+  terófitos (p \< 0,001).
+- **Hipótesis 4 (Módulos):** No existen diferencias significativas entre
+  la conectividad de los módulos 1 y 3 (p = 0,058).
 
-En síntesis, el clima filtra el origen y el ciclo de vida de las
-malezas, mientras que su forma biológica determina su expansión entre
-cultivos.
+En conjunto, el clima va a controlar el origen y el ciclo de vida de las
+malezas, mientras que a partir de su forma biológica se puede determinar
+su expansión entre cultivos.
+
+# Bibliografía
+
+Para elaborar este informe se ha utilizado el software R ([R Core Team
+2026](#ref-R-base)) y los paquetes *dplyr* ([Wickham, François, et al.
+2026](#ref-R-dplyr)), *ggplot2* ([Wickham, Chang, et al.
+2026](#ref-R-ggplot2)) y *knitr* ([Xie 2025](#ref-R-knitr)).
+
+# Información de la sesión
+
+    ## Warning: Your system is mis-configured: '/etc/localtime' is not a symlink
+
+    ## Warning: '/etc/localtime' is not identical to any known timezone file
+
+    ## R version 4.5.3 (2026-03-11)
+    ## Platform: x86_64-pc-linux-gnu
+    ## 
+    ## Matrix products: default
+    ## BLAS:   /usr/local/lib64/R-4.5.3/lib/libRblas.so 
+    ## LAPACK: /usr/local/lib64/liblapack.so.3.10.1  LAPACK version 3.10.1
+    ## 
+    ## locale:
+    ##  [1] LC_CTYPE=es_ES.UTF-8       LC_NUMERIC=C              
+    ##  [3] LC_TIME=es_ES.UTF-8        LC_COLLATE=es_ES.UTF-8    
+    ##  [5] LC_MONETARY=es_ES.UTF-8    LC_MESSAGES=es_ES.UTF-8   
+    ##  [7] LC_PAPER=es_ES.UTF-8       LC_NAME=C                 
+    ##  [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+    ## [11] LC_MEASUREMENT=es_ES.UTF-8 LC_IDENTIFICATION=C       
+    ## 
+    ## time zone: NA
+    ## tzcode source: system (glibc)
+    ## 
+    ## attached base packages:
+    ## [1] datasets  utils     grDevices graphics  stats     methods   base     
+    ## 
+    ## other attached packages:
+    ## [1] readxl_1.4.5  knitr_1.51    ggplot2_4.0.2 dplyr_1.2.1  
+    ## 
+    ## loaded via a namespace (and not attached):
+    ##  [1] vctrs_0.7.2        cli_3.6.5          rlang_1.2.0        xfun_0.57         
+    ##  [5] otel_0.2.0         generics_0.1.4     S7_0.2.1           labeling_0.4.3    
+    ##  [9] glue_1.8.0         htmltools_0.5.9    scales_1.4.0       rmarkdown_2.31    
+    ## [13] cellranger_1.1.0   grid_4.5.3         evaluate_1.0.5     tibble_3.3.1      
+    ## [17] fastmap_1.2.0      yaml_2.3.12        lifecycle_1.0.5    compiler_4.5.3    
+    ## [21] RColorBrewer_1.1-3 pkgconfig_2.0.3    rstudioapi_0.18.0  farver_2.1.2      
+    ## [25] digest_0.6.39      R6_2.6.1           tidyselect_1.2.1   pillar_1.11.1     
+    ## [29] magrittr_2.0.5     withr_3.0.2        tools_4.5.3        gtable_0.3.6
+
+<div id="refs" class="references csl-bib-body hanging-indent"
+entry-spacing="0">
+
+<div id="ref-R-base" class="csl-entry">
+
+R Core Team. 2026. *R: A Language and Environment for Statistical
+Computing*. Vienna, Austria: R Foundation for Statistical Computing.
+<https://www.R-project.org/>.
+
+</div>
+
+<div id="ref-R-ggplot2" class="csl-entry">
+
+Wickham, Hadley, Winston Chang, Lionel Henry, Thomas Lin Pedersen,
+Kohske Takahashi, Claus Wilke, Kara Woo, Hiroaki Yutani, Dewey
+Dunnington, and Teun van den Brand. 2026. *Ggplot2: Create Elegant Data
+Visualisations Using the Grammar of Graphics*.
+<https://ggplot2.tidyverse.org>.
+
+</div>
+
+<div id="ref-R-dplyr" class="csl-entry">
+
+Wickham, Hadley, Romain François, Lionel Henry, Kirill Müller, and Davis
+Vaughan. 2026. *Dplyr: A Grammar of Data Manipulation*.
+<https://dplyr.tidyverse.org>.
+
+</div>
+
+<div id="ref-R-knitr" class="csl-entry">
+
+Xie, Yihui. 2025. *Knitr: A General-Purpose Package for Dynamic Report
+Generation in r*. <https://yihui.org/knitr/>.
+
+</div>
+
+</div>

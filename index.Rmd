@@ -8,6 +8,8 @@ output:
     number_sections: TRUE
   github_document:
     html_preview: FALSE
+bibliography: libraries.bib
+link-citations: TRUE
 ---
 
 ```{r setup, include=FALSE, echo=FALSE}
@@ -17,6 +19,8 @@ knitr::opts_chunk$set(echo = FALSE)
 ```{r creacion de datos, echo=TRUE, message=FALSE, warning=FALSE}
 library(dplyr)
 library(ggplot2)
+library(knitr)
+library(readxl)
 
 datos <- read.csv("tax.discoweed_18Dec2017_zenodo.csv")
 
@@ -117,7 +121,7 @@ Después de haber realizado ambos análisis observamos que hemos obtenido un pva
 
 # Forma biológica según país
 
-Además del origen biogeográfico, la forma biológica y el ciclo de vida de las plantas reflejan su adaptación al clima de cada país. Los **terófitos** (plantas anuales que completan su ciclo en una sola estación y sobreviven al periodo desfavorable únicamente en forma de semilla) predominan en regiones con veranos cálidos y secos, como ocurre en gran parte de **Francia**, ya que la latencia de la semilla les permite evadir el estrés hídrico estival. En cambio, el clima oceánico del **Reino Unido**, con precipitaciones repartidas durante todo el año y veranos frescos y húmedos, reduce la sequía del verano y favorece la persistencia de especies perennes o bienales frente a las anuales.
+Además del origen biogeográfico, la forma biológica y el ciclo de vida de las plantas reflejan su adaptación al clima de cada país. Los **terófitos** predominan en regiones con veranos cálidos y secos, como ocurre en gran parte de **Francia**, ya que la latencia de la semilla les permite evadir el estrés hídrico estival. En cambio, el clima oceánico del **Reino Unido**, con precipitaciones repartidas durante todo el año y veranos frescos y húmedos, reduce la sequía del verano y favorece la proliferación de especies perennes o frente a las anuales.
 
 - **Hipótesis nula (H0):** La proporción de especies anuales o terófitos es igual entre las malas hierbas presentes en los cultivos del Reino Unido y las de Francia.
 - **Hipótesis alternativa (H1):** El porcentaje de plantas anuales o terófitos es menor entre las malas hierbas presentes en los cultivos del Reino Unido que en los de Francia.
@@ -179,9 +183,11 @@ summary(modelo_h2)
 
 ## Interpretación
 
-En los cultivos del Reino Unido (`fse = 1`), las plantas anuales (terófitos) representan el `r tabla_h2$porcentaje_anuales[2]` % del total, frente al `r tabla_h2$porcentaje_anuales[1]` % en Francia (`fse = 0`). Esta diferencia es estadísticamente significativa ($p < 0,001$), con una reducción del `r abs(round((exp(coef(modelo_h2)[2]) - 1) * 100, 1))` % en las probabilidades (*odds*) de ser anual en el Reino Unido respecto a Francia. En consecuencia, se rechaza la hipótesis nula ($H_0$) y, por ende, se confirma la hipótesis alternativa ($H_1$).
+En los cultivos del [Reino Unido]{style="color:blue; font-family:verdana; font-size:20px;"}, las plantas anuales (terófitos) representan el [`r tabla_h2$porcentaje_anuales[2]`%]{style="color:blue; font-family:verdana; font-size:20px;"} del total, frente al [`r tabla_h2$porcentaje_anuales[1]`%]{style="color:red; font-family:verdana; font-size:20px;"} en [Francia]{style="color:red; font-family:verdana; font-size:20px;"}. Esta diferencia es estadísticamente significativa (p < 0,001), con una posibilidad del **`r abs(round((exp(coef(modelo_h2)[2]) - 1) * 100, 1))`%** menor de ser anual en el [Reino Unido]{style="color:blue; font-family:verdana"} respecto a [Francia]{style="color:red; font-family:verdana"}. En consecuencia, se rechaza la hipótesis nula ($H_0$) y, por ende, se confirma la hipótesis alternativa ($H_1$).
 
-Al integrar los resultados de ambos análisis se observa un patrón ecológico coherente impulsado por el **gradiente climático entre Francia y el Reino Unido**. En la primera hipótesis comprobamos que las condiciones más cálidas de Francia favorecen una mayor proporción de malezas de origen **mediterráneo**, mientras que el clima oceánico, fresco y húmedo del Reino Unido restringe estas especies y selecciona mayoritariamente flora **euroasiática**. Este mismo contraste explica los resultados de la segunda hipótesis: la menor presencia de **terófitos** en los cultivos británicos frente a Francia responde a que el ciclo de vida anual es una adaptación característica de los ambientes más secos y mediterráneos para sobrevivir al verano en forma de semilla, mientras que la disponibilidad hídrica más estable del Reino Unido permite prosperar a especies perennes. En conjunto, ambos análisis demuestran que las diferencias climáticas entre Francia y el Reino Unido condicionan tanto el origen biogeográfico de las malezas como las estrategias biológicas que determinan su éxito en los campos de cultivo.
+Si comparamos las dos primera hipótesis, se aprecia un patrón impulsado por el **gradiente climático entre [Francia]{style="color:red; font-family:verdana"} y el [Reino Unido]{style="color:blue; font-family:verdana"}**. En la primera hipótesis comprobamos que las condiciones más cálidas de [Francia]{style="color:red; font-family:verdana"} favorecen una mayor proporción de malezas de origen **mediterráneo**, mientras que el clima oceánico, fresco y húmedo del [Reino Unido]{style="color:blue; font-family:verdana"} restringe estas especies y selecciona mayoritariamente flora **euroasiática**. Este mismo contraste explica los resultados de la segunda hipótesis: la menor presencia de **terófitos** en los cultivos británicos frente a los franceses responde a que el ciclo de vida anual es una adaptación característica de los ambientes más secos y mediterráneos para sobrevivir al verano en forma de semilla, mientras que la disponibilidad hídrica más estable del [Reino Unido]{style="color:blue; font-family:verdana"} permite prosperar a especies perennes. 
+
+Ambos análisis demuestran que las diferencias climáticas entre [Francia]{style="color:red; font-family:verdana"} y el [Reino Unido]{style="color:blue; font-family:verdana"} condicionan tanto el origen **biogeográfico** de las malezas como las **estrategias biológicas** que determinan su éxito.
 
 ![Esquema que incluye terófito y hemicriptófito](/home/m32gurum/Desktop/ultimate weed/e7weed.github.io/mario y antonio.jpg)
 
@@ -350,9 +356,18 @@ Por tanto, no existen diferencias estadísticamente significativas entre las med
 
 # Conclusiones generales
 
-- **Hipótesis 1 (Origen):** El clima húmedo del Reino Unido favorece especies euroasiáticas y el más cálido de Francia, mediterráneas ($p < 0,05$).
-- **Hipótesis 2 (Ciclo de vida):** Los terófitos anuales son menos frecuentes en el Reino Unido que en Francia ($p < 0,001$).
-- **Hipótesis 3 (Conectividad):** Los hemicriptófitos perennes se reparten entre más tipos de cultivo que los terófitos ($p < 0,001$).
-- **Hipótesis 4 (Módulos):** No existen diferencias significativas de conectividad entre los módulos 1 y 3 ($p = 0,058$).
+- **Hipótesis 1 (Origen):** El clima húmedo que presenta el Reino Unido favorece la supervivencia de especies euroasiáticas, mientras que un clima más cálido de Francia facilita la vida de plantas mediterráneas (p < 0,05).
+- **Hipótesis 2 (Ciclo de vida):** La presencia de terófitos anuales son menos frecuentes en Reino Unido que en Francia (p < 0,001).
+- **Hipótesis 3 (Conectividad):** Los hemicriptófitos perennes tienen un mayor reparto a nivel de conquistar distintas areas agrícolas que los terófitos (p < 0,001).
+- **Hipótesis 4 (Módulos):** No existen diferencias significativas entre la conectividad de los módulos 1 y 3 (p = 0,058).
 
-En síntesis, el clima filtra el origen y el ciclo de vida de las malezas, mientras que su forma biológica determina su expansión entre cultivos.
+En conjunto, el clima va a controlar el origen y el ciclo de vida de las malezas, mientras que a partir de su forma biológica se puede determinar su expansión entre cultivos.
+
+# Bibliografía
+Para elaborar este informe se ha utilizado el software R [@R-base] y los paquetes *dplyr* [@R-dplyr], *ggplot2* [@R-ggplot2] y *knitr* [@R-knitr].
+
+# Información de la sesión
+```{r informacion-sesion, echo=FALSE}
+session <- sessionInfo()
+print(session)
+```
